@@ -35,9 +35,9 @@ requests = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/thewhaleking/cy-scale-codec"
-"Bug Reports" = "https://github.com/thewhaleking/cy-scale-codec/issues"
-Source = "https://github.com/thewhaleking/cy-scale-codec"
+Homepage = "https://github.com/thewhaleking/cyscale"
+"Bug Reports" = "https://github.com/thewhaleking/cyscale/issues"
+Source = "https://github.com/thewhaleking/cyscale"
 
 [tool.setuptools.packages.find]
 exclude = ["contrib", "docs", "tests", "test"]
