@@ -1,6 +1,7 @@
 name: Build and Publish cyscale
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       version:
@@ -14,7 +15,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, ubuntu-24.04-riscv, windows-latest, windows-11-arm]
 
     steps:
     - uses: actions/checkout@v6
@@ -22,6 +23,7 @@ jobs:
         persist-credentials: false
 
     - name: Set version
+      if: github.event.inputs.version != ''
       shell: bash
       run: |
         python - << 'PYEOF'
@@ -67,6 +69,7 @@ jobs:
         python-version: '3.12'
 
     - name: Set version
+      if: github.event.inputs.version != ''
       run: |
         python - << 'PYEOF'
         import re
@@ -90,6 +93,7 @@ jobs:
         path: dist/
 
   approve-and-publish:
+    if: github.event_name == 'workflow_dispatch'
     needs: [build-wheels, build-sdist]
     runs-on: ubuntu-latest
     environment: release
